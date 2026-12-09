@@ -315,3 +315,7 @@ body>.tiles{margin-top:64px}
 .listen-b[aria-pressed="true"]{background:var(--pom)}
 .ph-ar{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--k);font-size:clamp(30px,4vw,44px);color:var(--clay-t);background:var(--sand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M14 2l3 9 9 3-9 3-3 9-3-9-9-3 9-3z' fill='%23e6cfa6'/%3E%3C/svg%3E");direction:rtl}
 .soon{margin:0;padding:18px 20px;border:2px dashed var(--line,#e2cfa9);border-radius:16px;color:var(--sub);font-weight:500}
+
+/* team videos inside entries */
+figure.vport video{width:auto;max-width:100%;max-height:72vh;margin-inline:auto}
+.vpair video{aspect-ratio:16/9;object-fit:cover}

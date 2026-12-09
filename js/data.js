@@ -36,6 +36,7 @@ const S={
 };
 const BY2='https://creativecommons.org/licenses/by/2.0/', SA4='https://creativecommons.org/licenses/by-sa/4.0/', NCND='https://creativecommons.org/licenses/by-nc-nd/2.0/';
 const TEAM={by:'Cairo at Work team',lic:'Team footage, 23 November 2026',team:true};
+const TEAM_DEC={by:'Cairo at Work team',lic:'Team footage, December 2026',team:true};
 
 /* Photo and media credits: file -> caption + credit. Shown in captions, the lightbox and the Credits tab. */
 const CREDITS={
@@ -76,6 +77,11 @@ const CREDITS={
  'photos/rula-3-two-rides.png':{cap:'Two ways across Cairo. Figures from Hendawi 2022 and Amin 2022.',by:'Cairo at Work team (graphic)',lic:'Team graphic',team:true},
  'media/micro.mp4':Object.assign({cap:'Inside a moving microbus: the driver\'s seat and the road ahead.'},TEAM),
  'media/zabbal.mp4':Object.assign({cap:'A waste-sorting yard: sacks sorted by material, and a front loader.'},TEAM),
+ 'media/rula-cafe-cashier.mp4':Object.assign({cap:'A cashier in a yellow T-shirt serves customers across a café counter, a card machine beside him.'},TEAM_DEC),
+ 'media/rula-entrance-hall.mp4':Object.assign({cap:'A man in a long dark galabiya walks through a building’s entrance hall towards the driveway outside.'},TEAM_DEC),
+ 'media/rula-entry-counter.mp4':Object.assign({cap:'Visitors stop at a counter beside an entry turnstile, with a man in a dark vest standing behind it.'},TEAM_DEC),
+ 'media/ezz-cafe-fabric-seller.mp4':Object.assign({cap:'A fabric seller works his way between the tables of a Khan El Khalili café: two informal trades sharing one space.'},TEAM_DEC),
+ 'media/ezz-paving.mp4':Object.assign({cap:'Builders lay paving blocks by hand. Most construction work in Egypt is informal, paid by the day without contracts or pensions (World Bank; CGIAR).'},TEAM_DEC),
  'media/potter.mp4':Object.assign({cap:'A potter throwing a vessel on a foot-powered kick wheel.'},TEAM),
  'media/pom.mp4':Object.assign({cap:'Pressing pomegranates with a manual lever press beside a grocery kiosk.'},TEAM)
 };
@@ -85,7 +91,7 @@ const JOBS=[
 {k:'ahwa',room:'S',col:'#14a3a1',en:'Coffeehouse worker',ar:'قهوجي',tr:'ahwagi',sh:'Ahwagi',
  status:'Surviving · still a daily stop',
  line:'He keeps the ahwa running: tea, coffee and shisha for the same regulars.',
- media:[{img:'photos/youssef/01-al-fishawi.jpg',alt:'Customers at brass tables in Al-Fishawi café, Cairo, with tea glasses and a teapot on a tray in the foreground'},{img:'photos/ahwa-tea-tray.jpg',alt:'A blue enamel teapot and a glass of mint tea on a round brass tray, wooden café chairs behind'}],
+ media:[{video:'media/ezz-cafe-fabric-seller.mp4',poster:'media/ezz-cafe-fabric-seller.jpg',wide:true},{img:'photos/youssef/01-al-fishawi.jpg',alt:'Customers at brass tables in Al-Fishawi café, Cairo, with tea glasses and a teapot on a tray in the foreground'},{img:'photos/ahwa-tea-tray.jpg',alt:'A blue enamel teapot and a glass of mint tea on a round brass tray, wooden café chairs behind'}],
  history:'Coffee reached Egypt in the 16th century, and the <i>ahwa</i> still carries the name of coffee even though it mostly serves tea today ('+S.rawi+'). By the late 19th century, coffeehouses were a basic social, cultural and political institution built into Cairo\'s daily routines ('+S.tam+'). They have also been places to find work and to organise politically ('+S.mee+').',
  changed:'Modern coffee shops selling specialty drinks have spread across Cairo, yet many people still return to the <i>ahwa</i> as a regular stop ('+S.es+'). The <i>ahwagi</i> who serves tea, coffee and shisha keeps that space running, which is why this job belongs in the Surviving room. <a href="#entries/rula">Rula\'s entry</a> sets his work beside the barista\'s.',
  lab:'EGP',how:'Tap a drink on the counter to put it on your tray, then tap the table that ordered it. When a shisha runs out, bring fresh coal.',
@@ -131,6 +137,15 @@ const JOBS=[
  media:[{yt:'RGaIT4twkh8',title:'\u201cA robabekya journey\u201d, a report by Masr Alarabia, 2015 (Arabic, with English subtitles)'}],
  history:'The call <i>robabekya</i> is the Egyptianised form of the Italian <i>roba vecchia</i>, \u201cold stuff\u201d, often shortened to \u201cBekya!\u201d ('+S.es21+'). Sources date the term to the 19th century ('+S.nat23+') or the early 20th ('+S.afn+'). Collectors buy everything from clothes and tools to washing machines, fridges, scrap iron, aluminium and copper, then repair them or sell them for parts.',
  changed:'Many collectors moved from handcarts to donkey carts and small vehicles, and some now call out through loudspeakers ('+S.afn+'). Customers haggle using prices from online marketplaces, and one collector in Heliopolis who once made 10,000 pounds a week says he is now lucky to make 700 ('+S.nat23+'). The call is still heard on Cairo\'s streets, so the trade stands in the Surviving room, but the collectors The National spoke to describe a trade in trouble.'},
+{k:'pom',room:'S',col:'#cf1f3a',en:'Pomegranate juice seller',ar:'بياعة رمان',tr:'bayya‘at rumman',sh:'Juice',
+ status:'Surviving · still working',
+ line:'Hand-pressed juice from a lever press, set up beside a formal kiosk.',
+ media:[{video:'media/pom.mp4',poster:'media/pom.jpg'}],
+ history:'We found no reliable published history of Cairo\'s hand-pressed juice stalls, so we do not tell one here. What our footage shows: a woman presses fresh pomegranates with a manual lever press at a stall beside a grocery kiosk, with plastic cups stacked ready. It is seasonal, informal street vending.',
+ changed:'We cannot say whether this trade is growing or shrinking: no source we found measures it, so we make no claim that it is declining. She stands in this room because of how her work is set up: a small, hand-powered trade beside larger formal shops, borrowing the kiosk\'s shade and its passing customers. Her work also shows women\'s place in the informal economy: 62% of economically active women in Egypt were in informal work in 2023 ('+S.oecdw+').',
+ lab:'EGP',how:'Tap the basket to load a pomegranate, drag the lever down to squeeze, and hand over the cup when it matches the order.',
+ keys:'B loads a pomegranate; ↓ or Space squeezes; Enter hands over the cup.',
+ end:'The press, the fruit and the cups were your whole shop.'},
 {k:'potter',room:'D',col:'#c2582c',en:'Potter',ar:'فخراني',tr:'fakharani',sh:'Potter',
  status:'Disappearing · relocated, recast as heritage',
  line:'Still thrown on a kick wheel; the kilns were closed and the workshops moved.',
@@ -140,15 +155,6 @@ const JOBS=[
  lab:'Pots',how:'Throw clay on the wheel, tap Kick to spin it, and hold Shape while the speed is in the green. Then cut it off with the wire.',
  keys:'C throws clay (and cuts the finished pot); K kicks the wheel; hold Space to shape.',
  end:'You kept the wheel turning. Who will still buy the pot?'},
-{k:'pom',room:'D',col:'#cf1f3a',en:'Pomegranate juice seller',ar:'بياعة رمان',tr:'bayya‘at rumman',sh:'Juice',
- status:'Disappearing room · decline not documented',
- line:'Hand-pressed juice from a lever press, set up beside a formal kiosk.',
- media:[{video:'media/pom.mp4',poster:'media/pom.jpg'}],
- history:'We found no reliable published history of Cairo\'s hand-pressed juice stalls, so we do not tell one here. What our footage shows: a woman presses fresh pomegranates with a manual lever press at a stall beside a grocery kiosk, with plastic cups stacked ready. It is seasonal, informal street vending.',
- changed:'We cannot say whether this trade is growing or shrinking: no source we found measures it, so we make no claim that it is declining. She stands in this room because of how her work is set up: a small, hand-powered trade beside larger formal shops, borrowing the kiosk\'s shade and its passing customers. Her work also shows women\'s place in the informal economy: 62% of economically active women in Egypt were in informal work in 2023 ('+S.oecdw+').',
- lab:'EGP',how:'Tap the basket to load a pomegranate, drag the lever down to squeeze, and hand over the cup when it matches the order.',
- keys:'B loads a pomegranate; ↓ or Space squeezes; Enter hands over the cup.',
- end:'The press, the fruit and the cups were your whole shop.'},
 {k:'shoe',room:'D',col:'#8a5a2b',en:'Shoe shiner',ar:'ماسح جزم',tr:'masah gezam',sh:'Shoe shiner',
  status:'Disappearing · few young people take it up',
  line:'His whole workplace fits in one wooden box.',
