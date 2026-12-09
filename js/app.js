@@ -137,19 +137,20 @@ function renderPlay(j){
   $('credTeam').tBodies[0].innerHTML=rows(true);
   $('ezz-credits').innerHTML=Object.entries(CREDITS).filter(([f])=>f.startsWith('photos/ezz/')).map(([f,c])=>'<li>'+esc(c.cap)+' Photo: '+esc(c.by)+', <a href="'+c.licUrl+'" target="_blank" rel="noopener">'+esc(c.lic)+'</a>, <a href="'+c.src+'" target="_blank" rel="noopener">source</a>.</li>').join('');
   $('jana-credits').innerHTML=['photos/jana/01-mashrabiya.jpg','photos/fez-workshop.jpg','photos/jana/02-sugar-dolls.jpg','photos/jana/03-aragoz.jpg'].map(f=>[f,CREDITS[f]]).map(([f,c])=>'<li>'+esc(c.cap)+' Photo: '+esc(c.by)+', <a href="'+c.licUrl+'" target="_blank" rel="noopener">'+esc(c.lic)+'</a>, <a href="'+c.src+'" target="_blank" rel="noopener">source</a>.</li>').join('');
+  $('youssef-credits').innerHTML=['photos/youssef/01-al-fishawi.jpg','photos/youssef/02-coffee-house-1878.jpg','photos/ahwa-tea-tray.jpg','photos/youssef/04-dominoes.jpg'].map(f=>[f,CREDITS[f]]).map(([f,c])=>'<li>'+esc(c.cap)+' Photo: '+esc(c.by)+', <a href="'+c.licUrl+'" target="_blank" rel="noopener">'+esc(c.lic)+'</a>, <a href="'+c.src+'" target="_blank" rel="noopener">source</a>.</li>').join('');
 })();
 enhance(document);
 
 /* ---------- router ---------- */
-const TITLES={home:'Cairo at Work: The People Who Keep the City Alive',statement:'Curatorial Statement',gallery:'Gallery',research:'Research & Context',entries:'Entries',ezz:'The Invisible Workforce, by Ezz',rula:'Technology vs. Tradition, by Rula',jana:'Vanishing Professions, by Jana',credits:'Credits'};
-const NAV={job:'gallery',ezz:'entries',rula:'entries',jana:'entries'};
+const TITLES={home:'Cairo at Work: The People Who Keep the City Alive',statement:'Curatorial Statement',gallery:'Gallery',research:'Research & Context',entries:'Entries',ezz:'The Invisible Workforce, by Ezz',rula:'Technology vs. Tradition, by Rula',jana:'Vanishing Professions, by Jana',youssef:'Why the Ahwa Survives, by Youssef',credits:'Credits'};
+const NAV={job:'gallery',ezz:'entries',rula:'entries',jana:'entries',youssef:'entries'};
 let lastKey='';
 function parse(){
   const h=decodeURIComponent(location.hash.slice(1)).replace(/^\/+/,'');
   const [a,b]=h.split('/');
   if(a==='gallery'&&b&&byK(b))return {t:'job',j:byK(b)};
   if(a==='play'){const g=byK(b);return {t:'play',j:(g&&!g.nogame)?g:(Game.current||JOBS[0])}}
-  if(a==='entries'&&(b==='ezz'||b==='rula'||b==='jana'))return {t:b};
+  if(a==='entries'&&(b==='ezz'||b==='rula'||b==='jana'||b==='youssef'))return {t:b};
   if(a==='rula'||a==='ezz')return {t:a};
   if(['home','statement','gallery','research','entries','credits'].includes(a))return {t:a};
   return {t:'home'};
