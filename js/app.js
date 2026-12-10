@@ -13,6 +13,7 @@ const tagClass=j=>j.k==='sakka'?'tag gone':'tag '+j.room;
 /* ---------- captions + credits ---------- */
 function creditLine(src){
   const c=CREDITS[src];if(!c)return '';
+  if(c.plain)return '<span class="cr">'+esc(c.plain)+'</span>';
   if(c.team)return '<span class="cr">'+esc(c.lic||'Team media')+'.</span>';
   const by=c.src?'<a href="'+c.src+'" target="_blank" rel="noopener">'+esc(c.by)+'</a>':esc(c.by);
   const lic=c.licUrl?'<a href="'+c.licUrl+'" target="_blank" rel="noopener">'+esc(c.lic)+'</a>':esc(c.lic);
@@ -106,6 +107,10 @@ document.addEventListener('click',e=>{
   const id=b.dataset.yt;const wrap=b.parentNode;
   wrap.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="'+esc(b.dataset.title||'YouTube video')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>';
 });
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-dm]');if(!b)return;
+  b.parentNode.innerHTML='<iframe src="https://geo.dailymotion.com/player.html?video='+encodeURIComponent(b.dataset.dm)+'" title="'+esc(b.dataset.title||'Dailymotion video')+'" allow="autoplay; fullscreen; picture-in-picture; web-share" allowfullscreen></iframe>';
+});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-room]');if(!a)return;e.preventDefault();pendingRoom=a.dataset.room;location.hash='gallery'});
 let pendingRoom=null;
 /* listen button: no autoplay, play/stop toggle */
@@ -129,7 +134,7 @@ function renderPlay(j){
 
 /* ---------- credits ---------- */
 (function credits(){
-  const rows=(team)=>Object.entries(CREDITS).filter(([,c])=>!!c.team===team).map(([f,c])=>{
+  const rows=(team)=>Object.entries(CREDITS).filter(([,c])=>!!c.team===team&&!c.plain).map(([f,c])=>{
     const isV=/\.mp4$/.test(f);const thumb=isV?f.replace('.mp4','.jpg'):f;
     return '<tr><td><img src="'+thumb+'" alt="" loading="lazy"></td><td>'+esc(c.cap)+(isV?' (video)':'')+(c.use?' '+esc(c.use):'')+'</td><td>'+esc(c.by)+'</td><td>'+(team?esc(c.lic):(c.licUrl?'<a href="'+c.licUrl+'" target="_blank" rel="noopener">'+esc(c.lic)+'</a>':esc(c.lic))+'<br><a href="'+c.src+'" target="_blank" rel="noopener">Source</a>')+'</td></tr>';
   }).join('');
@@ -142,15 +147,15 @@ function renderPlay(j){
 enhance(document);
 
 /* ---------- router ---------- */
-const TITLES={home:'Cairo at Work: The People Who Keep the City Alive',statement:'Curatorial Statement',gallery:'Gallery',research:'Research & Context',entries:'Entries',ezz:'The Invisible Workforce, by Ezz',rula:'Technology vs. Tradition, by Rula',jana:'Vanishing Professions, by Jana',youssef:'Why the Ahwa Survives, by Youssef',credits:'Credits'};
-const NAV={job:'gallery',ezz:'entries',rula:'entries',jana:'entries',youssef:'entries'};
+const TITLES={bawab:'The Eyes of Cairo\'s Buildings, by Youssef',home:'Cairo at Work: The People Who Keep the City Alive',statement:'Curatorial Statement',gallery:'Gallery',research:'Research & Context',entries:'Entries',ezz:'The Invisible Workforce, by Ezz',rula:'Technology vs. Tradition, by Rula',jana:'Vanishing Professions, by Jana',youssef:'Why the Ahwa Survives, by Youssef',credits:'Credits'};
+const NAV={job:'gallery',ezz:'entries',rula:'entries',jana:'entries',youssef:'entries',bawab:'entries'};
 let lastKey='';
 function parse(){
   const h=decodeURIComponent(location.hash.slice(1)).replace(/^\/+/,'');
   const [a,b]=h.split('/');
   if(a==='gallery'&&b&&byK(b))return {t:'job',j:byK(b)};
   if(a==='play'){const g=byK(b);return {t:'play',j:(g&&!g.nogame)?g:(Game.current||JOBS[0])}}
-  if(a==='entries'&&(b==='ezz'||b==='rula'||b==='jana'||b==='youssef'))return {t:b};
+  if(a==='entries'&&(b==='ezz'||b==='rula'||b==='jana'||b==='youssef'||b==='bawab'))return {t:b};
   if(a==='rula'||a==='ezz')return {t:a};
   if(['home','statement','gallery','research','entries','credits'].includes(a))return {t:a};
   return {t:'home'};
