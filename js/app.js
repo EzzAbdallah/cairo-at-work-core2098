@@ -131,7 +131,7 @@ function renderPlay(j){
 (function credits(){
   const rows=(team)=>Object.entries(CREDITS).filter(([,c])=>!!c.team===team).map(([f,c])=>{
     const isV=/\.mp4$/.test(f);const thumb=isV?f.replace('.mp4','.jpg'):f;
-    return '<tr><td><img src="'+thumb+'" alt="" loading="lazy"></td><td>'+esc(c.cap)+(isV?' (video)':'')+'</td><td>'+esc(c.by)+'</td><td>'+(team?esc(c.lic):(c.licUrl?'<a href="'+c.licUrl+'" target="_blank" rel="noopener">'+esc(c.lic)+'</a>':esc(c.lic))+'<br><a href="'+c.src+'" target="_blank" rel="noopener">Source</a>')+'</td></tr>';
+    return '<tr><td><img src="'+thumb+'" alt="" loading="lazy"></td><td>'+esc(c.cap)+(isV?' (video)':'')+(c.use?' '+esc(c.use):'')+'</td><td>'+esc(c.by)+'</td><td>'+(team?esc(c.lic):(c.licUrl?'<a href="'+c.licUrl+'" target="_blank" rel="noopener">'+esc(c.lic)+'</a>':esc(c.lic))+'<br><a href="'+c.src+'" target="_blank" rel="noopener">Source</a>')+'</td></tr>';
   }).join('');
   $('credOut').tBodies[0].innerHTML=rows(false);
   $('credTeam').tBodies[0].innerHTML=rows(true);
