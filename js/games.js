@@ -319,7 +319,7 @@ $('pp').innerHTML=piped?'<path d="M0 262H360" stroke="#5a5f66" stroke-width="6"/
 sc.onpointerdown=e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='sab'){fill=true;sc.setPointerCapture(e.pointerId);return}
 const i=+a.dataset.a.split(':')[1];if(piped){toast('They have taps now');return}if(!req[i]){toast('They don\'t need water yet');return}if(w<100){toast('Your goatskin isn\'t full');return}
 req[i]=0;w=0;setScore(score+1);toast('Delivered. A family has water today');
-if(score>=5){piped=true;draw();T.push(setTimeout(()=>{stop();gb.insertAdjacentHTML('beforeend','<div class="modal"><div class="big k">Pipes have reached the houses.</div><div class="muted">Nobody calls for the sakka anymore. You delivered '+score+' loads, and the job disappeared anyway. This is where every trade in this room is heading.</div><button class="btn c1" id="again">Carry water again</button></div>');$('again').onclick=()=>run(cur);$('again').focus({preventScroll:true})},1400))}draw()};
+if(score>=5){piped=true;draw();T.push(setTimeout(()=>{stop();gb.insertAdjacentHTML('beforeend','<div class="modal"><div class="big k">Pipes have reached the houses.</div><div class="muted">Nobody calls for the sakka anymore. You delivered '+score+' loads, and the job disappeared anyway. This is where every trade in this room is heading.</div>'+(cur.end?'<p class="endline">'+cur.end+'</p>':'')+'<button class="btn c1" id="again">Carry water again</button></div>');$('again').onclick=()=>run(cur);$('again').focus({preventScroll:true})},1400))}draw()};
 sc.onpointerup=sc.onpointercancel=()=>fill=false;
 KEY=(k,d)=>{if(k===' ')fill=d;else if(d&&'1234'.includes(k))fire(sc.querySelector('[data-a="h:'+(+k-1)+'"]'))};
 loop(dt=>{if(fill)w=Math.min(100,w+55*dt);draw()});
@@ -327,7 +327,7 @@ T.push(setInterval(()=>{if(piped)return;const e=req.map((r,i)=>r?-1:i).filter(i=
 };
 
 function intro(j){stop();setScore(0);$('gLabel').textContent=j.lab;$('gTime').textContent=j.k==='sakka'?'—':'60';
-gb.innerHTML='<div class="gicon" style="background:'+j.col+'">'+(ico[j.k]?ico[j.k].replace('<svg','<svg width="60" height="60" aria-hidden="true"'):'<b class="k" aria-hidden="true">'+j.ar.slice(0,1)+'</b>')+'</div><div class="big k">Be '+(/^[aeiou]/i.test(j.en)?'an ':'a ')+j.en.toLowerCase()+' for a minute</div><div class="muted">'+j.how+'</div><div class="keys"><b>Keyboard:</b> '+j.keys+'</div><button class="btn c1" id="go">Start</button>';$('go').onclick=()=>run(j)}
+gb.innerHTML='<div class="gicon" style="background:'+j.col+'">'+(ico[j.k]?ico[j.k].replace('<svg','<svg width="60" height="60" aria-hidden="true"'):'<b class="k" aria-hidden="true">'+j.ar.slice(0,1)+'</b>')+'</div><div class="big k">Be '+(/^[aeiou]/i.test(j.en)?'an ':'a ')+j.en.toLowerCase()+' for a minute</div><div class="muted">'+j.how+'</div><div class="keys"><b>Keyboard:</b> '+j.keys+'</div><div class="endnote">Play to the end for the real story.</div><button class="btn c1" id="go">Start</button>';$('go').onclick=()=>run(j)}
 function run(j){stop();setScore(0);G[j.k]();box.focus({preventScroll:true})}
 const box=gb.closest('.game');
 const map={' ':' ',Spacebar:' '};

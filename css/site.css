@@ -335,3 +335,5 @@ figure.vport video{width:auto;max-width:100%;max-height:72vh;margin-inline:auto}
 .qr-card small{display:block;margin-top:6px;font-size:14px;color:var(--sub)}
 .qr-card:hover{border-color:var(--ink);color:var(--ink)}
 @media (max-width:900px){.hero-side{max-width:520px}}
+.play-hint{display:inline-block;margin:0 0 18px;padding:8px 14px;border-radius:10px;background:var(--card);border-left:4px solid var(--pom);font-weight:700;font-size:16px}
+.endnote{font-size:13.5px;font-weight:700;color:var(--clay-t)}
